@@ -12,6 +12,7 @@
             height: 100%;
             background: black;
             overflow: hidden;
+            cursor: pointer;
         }
 
         body {
@@ -29,6 +30,7 @@
             width: 100%;
             height: auto;
             display: block;
+            user-select: none;
         }
 
         audio {
@@ -48,9 +50,17 @@
         <img src="image.png" alt="Main Image">
     </div>
 
-    <audio autoplay loop>
+    <audio id="bg-music" loop>
         <source src="music.mp3" type="audio/mpeg">
     </audio>
+
+    <script>
+        const audio = document.getElementById("bg-music");
+
+        document.body.addEventListener("click", () => {
+            audio.play();
+        }, { once: true });
+    </script>
 
 </body>
 </html>
